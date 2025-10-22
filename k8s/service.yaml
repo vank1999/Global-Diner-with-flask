@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: global-diner-service
+  labels:
+    app: global-diner
+spec:
+  # Use NodePort when running on a local cluster like Minikube.
+  # This makes the service accessible on a port across all nodes (the single Minikube node).
+  type: NodePort
+  selector:
+    app: global-diner
+  ports:
+    - protocol: TCP
+      port: 80        # Port the service exposes within the cluster
+      targetPort: 5000 # Port the application is listening on inside the container
+      # nodePort will be automatically assigned in the 30000–32767 range

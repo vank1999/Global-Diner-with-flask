@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: global-diner-deployment
+  labels:
+    app: global-diner
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: global-diner
+  template:
+    metadata:
+      labels:
+        app: global-diner
+    spec:
+      containers:
+        - name: flask-app
+          image: vank1999/global-diner-image:latest  # updated line
+          ports:
+            - containerPort: 5000
+          resources:
+            limits:
+              memory: "128Mi"
+              cpu: "500m"
